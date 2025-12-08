@@ -536,6 +536,7 @@ dependencies = [
  "lambdas",
  "once_cell",
  "ordered-float",
+ "pyo3",
  "rustc-hash",
  "serde",
  "serde_json",

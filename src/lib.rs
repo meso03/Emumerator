@@ -10,7 +10,7 @@ use pyo3::types::{PyAny, PyDict, PyTuple};
 use clap::Parser;
 use synthestitch;
 use shlex;
-use lambdas::{DSL, Symbol, SlowType};
+use lambdas::{DSL, Symbol, SlowType, Val};
 use lambdas::domains::simple::SimpleVal;
 use lambdas::Domain;
 use lambdas::domains::py::PyVal;
@@ -35,11 +35,35 @@ impl StitchHandle {
             let tp: SlowType = tp_str.parse()
                 .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("type parse error: {e}")))?;
 
-            // Own the callable across GIL boundaries
-            let owned: Py<PyAny> = func; //Python::with_gil(|py| func.into_py(py));
+            let arity = tp.arity();
 
-            // Install directly into the DSL (early-capture)
-            self.dsl.add_python_primitive(Symbol::from(symbol), tp, None, owned);
+            if arity == 0 {
+                let val: Val<PyVal> = Python::with_gil(|py| -> PyResult<Val<PyVal>> {
+                    let value_obj = func.bind(py);
+
+                    if value_obj.is_callable() {
+                        return Err(pyo3::exceptions::PyTypeError::new_err(
+                        "register(...): for arity-0 symbols, expected a value, not a callable",
+                        ));
+                    }
+
+                    // Convert Python object -> Val<PyVal> using bridge in simple_python
+                    let val = lambdas::domains::simple_python::py_to_val(value_obj)
+                        .map_err(|e| pyo3::exceptions::PyValueError::new_err(e))?;
+
+                    Ok(val)
+                })?;
+
+                // register the constant in the DSL (no GIL needed here)
+                self.dsl.add_constant(Symbol::from(symbol), tp, val);
+            } else{
+                // Own the callable across GIL boundaries
+                let owned: Py<PyAny> = func;
+
+                // add to dsl
+                self.dsl.add_python_primitive(Symbol::from(symbol), tp, None, owned);
+            }
+
             Ok(())
         }
 
