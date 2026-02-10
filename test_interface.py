@@ -2,12 +2,12 @@ import json, stitch_py as sp
 from stitch_py import StitchHandle
 
 args = (
-    '--file "C:\\Users\\mesom\\OneDrive\\backup\\Documents\\UROP\\synthestitch\\data\\origami\\bigram_test_list_small.json" '
-    '--domain list '
+    '--file "C:\\Users\\mesom\\OneDrive\\backup\\Documents\\UROP\\synthestitch\\data\\origami\\bigram_test.json" '
+    '--domain simple '
     '--model uniform '
     '--bigrams-path "C:\\Users\\mesom\\OneDrive\\backup\\Documents\\UROP\\synthestitch\\data\\origami\\sample_probabilities.json" '
-    # '--verbose-eval '
-    '--threads 8'
+    '--verbose-eval '
+    '--threads 1'
 )
 
 def sum_list_py(args):

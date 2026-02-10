@@ -49,21 +49,12 @@ def run_stitch(
             x, y = args
             return x + y
 
-        def py_const_zero():
-            return 0
-
-        def py_const_1():
-            return 1
-
-        def py_const_2():
-            return 2
-
         handle.register("sum_py", "list int -> int", sum_list_py)
         handle.register("mul_py", "int -> int -> int", mul_py)
         handle.register("add_py", "int -> int -> int", add_py)
-        # handle.register("py_const_0", "int", py_const_zero)
-        # handle.register("py_const_1", "int", py_const_1)
-        # handle.register("py_const_2", "int", py_const_2)
+        handle.register("py_const_0", "int", 0)
+        handle.register("py_const_1", "int", 1)
+        handle.register("py_const_2", "int", 2)
 
     raw = handle.run_cli(args)
     return json.loads(raw)
