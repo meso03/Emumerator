@@ -1,11 +1,11 @@
-import json, stitch_py as sp
-from stitch_py import StitchHandle
+import json, emumerator as emumerator
+from emumerator import StitchHandle
 
 args = (
     '--file "C:\\Users\\mesom\\OneDrive\\backup\\Documents\\UROP\\synthestitch\\data\\origami\\bigram_test.json" '
     '--domain simple '
-    '--model uniform '
-    '--bigrams-path "C:\\Users\\mesom\\OneDrive\\backup\\Documents\\UROP\\synthestitch\\data\\origami\\sample_probabilities.json" '
+    '--model unigram '
+    '--unigrams-path "C:\\Users\\mesom\\OneDrive\\backup\\Documents\\UROP\\synthestitch\\data\\origami\\test_probs_unigrams\\probs_3.json" '
     '--verbose-eval '
     '--threads 1'
 )

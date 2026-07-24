@@ -21,7 +21,7 @@ EXPECTED = DATA / "test_expected"
 
 DOMAIN_TASKS = {
     "simple": DATA / "bigram_test.json",
-    "list": DATA / "bigram_test_list_small.json",
+    "list": DATA / "bigram_test_list.json",
     "python": DATA / "bigram_test_py.json",
 }
 
@@ -67,11 +67,6 @@ def write_expected(domain, model, prob_file=None):
         threads=1,
         register_python_prims=(domain == "python"),
     )
-
-    # import pprint
-    # pprint.pprint(result["solutions"]["constant_2"])
-    # print(f"Generating: {model}/{domain}/{prob_file.name if prob_file else 'uniform'}")
-    # exit(0)
 
     out_dir = EXPECTED / model / domain
     out_dir.mkdir(parents=True, exist_ok=True)

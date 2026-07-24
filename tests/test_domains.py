@@ -22,7 +22,7 @@ EXPECTED_DIR = DATA / "test_expected"
 # --- Task files per domain ---
 DOMAIN_TASKS = {
     "simple": DATA / "bigram_test.json",
-    "list": DATA / "bigram_test_list_small.json",
+    "list": DATA / "bigram_test_list.json",
     "python": DATA / "bigram_test_py.json",
 }
 

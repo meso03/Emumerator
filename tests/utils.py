@@ -2,8 +2,8 @@
 import json
 from pathlib import Path
 
-import stitch_py
-from stitch_py import StitchHandle
+import emumerator
+from emumerator import StitchHandle
 
 
 def run_stitch(

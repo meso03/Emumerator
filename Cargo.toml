@@ -1,5 +1,5 @@
 [package]
-name = "stitch_py"
+name = "emumerator"
 version = "0.1.0"
 edition = "2021"
 
@@ -9,11 +9,11 @@ crate-type = ["cdylib"]
 [dependencies]
 pyo3 = { version = "0.25", features = ["extension-module"] }
 clap = { version = "3.1.0", features = ["derive"]}
-lambdas = { path = "../lambdas", features = ["python"]}
 synthestitch = { path = "../synthestitch"}
 shlex = "1.3"
 once_cell = "1.21.3"
+lambdas = { git = "https://github.com/mlb2251/lambdas", rev = "26fd0c4aaf9656ac5711a0871eb49993014df175", features= ["python"]}
 
-[patch.crates-io]
-# lambdas = { git = "https://github.com/mlb2251/lambdas", rev = "b8d4868fb2c7a132b43a84292d7d3271d8ad3d43" }
-lambdas = { path = "../lambdas"}
+#[patch.crates-io]
+#lambdas = { git = "https://github.com/mlb2251/lambdas", rev = "26fd0c4aaf9656ac5711a0871eb49993014df175", features= ["python"]}
+# lambdas = { path = "../lambdas"}
